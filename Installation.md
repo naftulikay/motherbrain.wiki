@@ -27,3 +27,11 @@ You know what this means.
 ## Connect
 
 Shell to the machine's IP address using `root` as a username and `centos` as a password, and begin provisioning.
+
+## Setup New User
+
+ - Create user and home: `useradd -m -c 'Naftuli Kay' naftuli`
+ - As root, set a user password: `passwd naftuli`
+ - As root, allow `naftuli` to use sudo, `visudo -f /etc/sudoers.d/00-naftuli`
+   - With password: `naftuli ALL=(ALL) ALL`
+   - Without password: `naftuli ALL=(ALL) NOPASSWD:ALL`
