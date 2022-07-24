@@ -35,3 +35,20 @@ Shell to the machine's IP address using `root` as a username and `centos` as a p
  - As root, allow `naftuli` to use sudo, `visudo -f /etc/sudoers.d/00-naftuli`
    - With password: `naftuli ALL=(ALL) ALL`
    - Without password: `naftuli ALL=(ALL) NOPASSWD:ALL`
+ - Become the user: `sudo -iu naftuli`
+ - Download my GPG key: `curl -sSL https://secops.naftuli.wtf/pgp/7D8DCC66.asc | gpg --import`
+ - Download SSH keys:
+   - `curl -sSL -o authorized_keys https://secops.naftuli.wtf/ssh/keys`
+   - `curl -sSL -o authorized_keys.asc https://secops.naftuli.wtf/ssh/keys.asc`
+ - Verify signature: `gpg --verify authorized_keys{.asc,}`
+ - Setup SSH key access:
+   - `install -d -m 0700 -o naftuli -g naftuli ~/.ssh`
+   - `install -m 0600 -o naftuli -g naftuli authorized_keys ~/.ssh/`
+ - Test SSH access: `ssh naftuli@IPADDR`
+
+Provided that you have done all of the following, disable the root account:
+
+ - Disable it at the shell level: `usermod -s /sbin/nologin root`
+ - Edit `/etc/ssh/sshd_config` and:
+   - set `PermitRootLogin no`
+   - set `PasswordAuthentication no`
