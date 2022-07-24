@@ -48,7 +48,8 @@ Shell to the machine's IP address using `root` as a username and `centos` as a p
 
 Provided that you have done all of the following, disable the root account:
 
- - Disable it at the shell level: `usermod -s /sbin/nologin root`
+ - Disable it by setting the shell and by locking the account password: `usermod -s /sbin/nologin -L root`
  - Edit `/etc/ssh/sshd_config` and:
    - set `PermitRootLogin no`
    - set `PasswordAuthentication no`
+ - Restart SSH `systemctl restart sshd.service`
