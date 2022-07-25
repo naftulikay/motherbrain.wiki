@@ -57,3 +57,14 @@ Provided that you have done all of the following, disable the root account:
 ## Set Hostname
 
  - Easy as `hostnamectl set-hostname motherbrain.home.naftuli.wtf`
+
+## Resize the Root Filesystem
+
+You're gonna need to resize that my dude.
+
+In my case, the device is `/dev/mmcblk0`, the root partition is `/dev/mmcblk0p3`.
+
+ - `growpart /dev/mmcblk0 3`
+ - `resize2fs /dev/mmcblk0p3`
+
+Reboot.
