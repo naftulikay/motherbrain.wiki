@@ -53,3 +53,7 @@ Provided that you have done all of the following, disable the root account:
    - set `PermitRootLogin no`
    - set `PasswordAuthentication no`
  - Restart SSH `systemctl restart sshd.service`
+
+## Set Hostname
+
+ - Easy as `hostnamectl set-hostname motherbrain.home.naftuli.wtf`
